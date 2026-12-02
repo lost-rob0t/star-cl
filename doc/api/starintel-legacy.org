@@ -1,0 +1,1823 @@
+#+TITLE: API Reference — STARINTEL.LEGACY
+System: =STARINTEL-LEGACY=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** *dtype-aliases*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+*** *dtype-schema-org-types*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+*** +canonical-dtypes+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+*** +schema-org-context+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARINTEL.LEGACY
+:END:
+https://schema.org/
+*** +starintel-doc-version+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: STARINTEL.LEGACY
+:END:
+0.9.0
+
+* Types and Classes
+*** address
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =city=, =state=, =postal=, =country=, =street=, =street2=
+*** breach
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =total=, =description=, =url=
+*** document
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =_id=, =_rev=, =dataset=, =dtype=, =schema-version=, =version=, =date-added=, =date-updated=, =title=, =summary=, =description=, =status=, =language=, =tags=, =labels=, =aliases=, =keywords=, =identifiers=, =sources=, =evidence=, =temporal=, =provenance=, =assessment=, =verification=, =handling=, =lineage=, =quality=, =workflow=, =geospatial=, =attachments=, =related-ids=, =notes=, =schema-org=, =data=, =extensions=
+*** domain
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =record-type=, =record=, =resolved-addresses=
+*** email
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =user=, =domain=, =password=
+*** email-message
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =body=, =subject=, =to=, =from=, =headers=, =cc=, =bcc=
+*** geo
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =lat=, =long=, =alt=
+*** host
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =hostname=, =ip=, =os=, =ports=
+*** message
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =message=, =platform=, =user=, =is-reply=, =media=, =message-id=, =reply-to=, =group=, =channel=, =mentions=
+*** network
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =org=, =subnet=, =asn=
+*** operation
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+*** org
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =reg=, =name=, =bio=, =country=, =website=, =etype=, =eid=
+*** person
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =fname=, =mname=, =lname=, =bio=, =dob=, =region=, =misc=, =etype=, =eid=
+*** relation
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =source=, =target=, =subject=, =object=, =predicate=, =note=
+*** service
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =port=, =name=, =ver=
+*** socialmpost
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =content=, =user=, =replies=, =media=, =reply-count=, =repost-count=, =url=, =links=, =tags=, =title=, =group=, =reply-to=
+*** target
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =actor=, =target=, =delay=, =recurring=, =options=
+*** url
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =url=, =path=, =query=, =content=
+*** user
+:PROPERTIES:
+:KIND: class
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =url=, =name=, =platform=, =misc=, =bio=
+
+* Conditions
+*** codec-validation-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+- Slots: =operation=, =path=, =expected-type=, =value=, =reason=
+*** document-class-mismatch
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+*** unknown-document-dtype
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+
+* Functions
+*** ->
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(-> (SOURCE TARGET &OPTIONAL NOTE))
+#+end_src
+Undocumented in source.
+*** canonical-dtype
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(canonical-dtype (VALUE))
+#+end_src
+Undocumented in source.
+*** create
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(create (TYPE &REST ARGS))
+#+end_src
+Undocumented in source.
+*** decode
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(decode (JSON-OBJECT CLASS-NAME &KEY (FORMAT-FN #'FORMAT-KEY)))
+#+end_src
+Undocumented in source.
+*** decode-document
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(decode-document (JSON-OBJECT))
+#+end_src
+Decode a v0.9 document using its registered dtype class.
+*** decode-document-v09
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(decode-document-v09 (JSON-OBJECT CLASS-NAME))
+#+end_src
+Undocumented in source.
+*** decode-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(decode-value (VALUE TYPE-SPEC &KEY (FORMAT-FN #'FORMAT-KEY) (PATH NIL)))
+#+end_src
+Decode VALUE according to TYPE-SPEC with strict JSON validation.
+*** define-docs
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(define-docs (&REST DOCUMENTS))
+#+end_src
+Undocumented in source.
+*** digest-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(digest-id (&REST DATA))
+#+end_src
+Return a deterministic SHA-256 hex digest string from DATA items.
+
+Items are joined with a pipe separator before hashing, matching the
+sePARATOR used by HASH-ID.  Unlike HASH-ID, this is a pure function
+that does not require a document instance.
+*** document-envelope-slot-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(document-envelope-slot-p (SLOT-NAME))
+#+end_src
+Undocumented in source.
+*** encode
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(encode (OBJECT &KEY (FORMAT-FN #'FORMAT-KEY)))
+#+end_src
+Return a JSOWN object. Call JSOWN:TO-JSON to serialize it.
+*** encode-document-v09
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(encode-document-v09 (OBJECT))
+#+end_src
+Undocumented in source.
+*** encode-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(encode-value (VALUE TYPE-SPEC &KEY (FORMAT-FN #'FORMAT-KEY) (PATH NIL)))
+#+end_src
+Encode VALUE according to TYPE-SPEC without collapsing JSON states.
+*** new-address
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-address (DATASET &REST ARGS))
+#+end_src
+Create a New Booker Address
+*** new-asn
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-asn (DATASET &REST ARGS))
+#+end_src
+Create a New ASN
+*** new-domain
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-domain (DATASET &REST ARGS))
+#+end_src
+Create a New Domain
+*** new-email
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-email (DATASET &REST ARGS))
+#+end_src
+Create a New Booker Email
+*** new-email*
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-email* (DATASET EMAIL &REST ARGS))
+#+end_src
+Create a New Booker Email
+*** new-host
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-host (DATASET &REST ARGS))
+#+end_src
+Create a New Host
+*** new-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-message (DATASET &REST ARGS))
+#+end_src
+Create a New Booker Message
+*** new-network
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-network (DATASET &REST ARGS))
+#+end_src
+Create a New Network
+*** new-org
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-org (DATASET NAME ETYPE &REST ARGS))
+#+end_src
+Create a New Booker Organization
+*** new-person
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-person (DATASET FNAME LNAME ETYPE &REST ARGS))
+#+end_src
+Create a New Booker Person
+*** new-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-port (DATASET &REST ARGS))
+#+end_src
+Create a New Port
+*** new-relation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-relation (DATASET SOURCE TARGET &KEY NOTE (PREDICATE +RELATION/RELATED-TO+) SUBJECT
+ OBJECT))
+#+end_src
+Create a new StarIntel Relation (directed, labeled edge).
+
+SOURCE and TARGET are legacy aliases for SUBJECT and OBJECT.  When
+SUBJECT/OBJECT are supplied explicitly they take precedence; the
+legacy slots are kept in sync for backward compatibility.
+*** new-social-media-post
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-social-media-post (DATASET &REST ARGS))
+#+end_src
+Create a New Booker Social Media Post
+*** new-target
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-target (DATASET TARGET ACTOR &KEY (OPTIONS NIL) (DELAY 0) (RECURRING NIL)))
+#+end_src
+Create a New Booker Target
+*** new-target-without-options
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-target-without-options (DATASET TARGET ACTOR))
+#+end_src
+Create a New Booker Target Without Options
+*** new-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-url (DATASET &REST ARGS))
+#+end_src
+Create a New URL
+*** new-user
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(new-user (DATASET &REST ARGS))
+#+end_src
+Create a New Booker User
+*** read-star-file
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(read-star-file (PATHNAME))
+#+end_src
+Undocumented in source.
+*** register-document-class
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(register-document-class (DTYPE CLASS-DESIGNATOR))
+#+end_src
+Undocumented in source.
+*** registered-document-class
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(registered-document-class (DTYPE &KEY (ERRORP T)))
+#+end_src
+Undocumented in source.
+*** registered-document-dtypes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+*** schema-org-metadata
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(schema-org-metadata (DTYPE &OPTIONAL DOCUMENT-ID EXISTING))
+#+end_src
+Undocumented in source.
+*** schema-org-types
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(schema-org-types (DTYPE))
+#+end_src
+Undocumented in source.
+*** unix-now
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+*** url-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(url-url (DOCUMENT))
+#+end_src
+Compatibility accessor for older callers.
+*** utc-now
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+Undocumented in source.
+
+* Generic Functions
+*** address-city
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(address-city (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** address-country
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(address-country (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** address-postal
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(address-postal (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** address-state
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(address-state (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** address-street
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(address-street (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** address-street2
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(address-street2 (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** breach-description
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(breach-description (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** breach-total
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(breach-total (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** breach-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(breach-url (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** codec-validation-expected-type
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(codec-validation-expected-type (CONDITION))
+#+end_src
+Undocumented in source.
+*** codec-validation-operation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(codec-validation-operation (CONDITION))
+#+end_src
+Undocumented in source.
+*** codec-validation-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(codec-validation-path (CONDITION))
+#+end_src
+Undocumented in source.
+*** codec-validation-reason
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(codec-validation-reason (CONDITION))
+#+end_src
+Undocumented in source.
+*** codec-validation-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(codec-validation-value (CONDITION))
+#+end_src
+Undocumented in source.
+*** doc-added
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-added (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-aliases
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-aliases (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-assessment
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-assessment (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-attachments
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-attachments (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-data
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-data (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-dataset
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-dataset (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-description
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-description (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-eid
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-eid (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-etype
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-etype (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-evidence
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-evidence (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-extensions
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-extensions (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-geospatial
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-geospatial (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-handling
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-handling (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-id (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-identifiers
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-identifiers (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-keywords
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-keywords (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-labels
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-labels (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-language
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-language (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-lineage
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-lineage (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-notes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-notes (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-provenance
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-provenance (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-quality
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-quality (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-related-ids
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-related-ids (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-rev
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-rev (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-schema-org
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-schema-org (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-schema-version
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-schema-version (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-sources
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-sources (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-status
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-status (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-summary
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-summary (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-tags
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-tags (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-temporal
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-temporal (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-title
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-title (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-type
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-type (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-updated
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-updated (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-verification
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-verification (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-version
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-version (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** doc-workflow
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(doc-workflow (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** domain-record
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(domain-record (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** domain-record-type
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(domain-record-type (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** domain-resolved
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(domain-resolved (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-domain
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-domain (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-message-bcc
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-message-bcc (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-message-body
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-message-body (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-message-cc
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-message-cc (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-message-from
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-message-from (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-message-headers
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-message-headers (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-message-subject
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-message-subject (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-message-to
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-message-to (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-password
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-password (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** email-user
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(email-user (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** geo-alt
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(geo-alt (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** geo-lat
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(geo-lat (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** geo-long
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(geo-long (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** hash-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(hash-id (DOCUMENT &REST DATA))
+#+end_src
+Undocumented in source.
+*** host-hostname
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(host-hostname (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** host-ip
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(host-ip (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** host-os
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(host-os (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** host-ports
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(host-ports (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** make-instance
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(make-instance (CLASS &REST SB-PCL::INITARGS &KEY &ALLOW-OTHER-KEYS))
+#+end_src
+Undocumented in source.
+*** message-channel
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-channel (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** message-content
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-content (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** message-group
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-group (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** message-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-id (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** message-is-reply
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-is-reply (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** message-media
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-media (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** message-mentions
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-mentions (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** message-platform
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-platform (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** message-reply-to
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-reply-to (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** message-user
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(message-user (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(name (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** network-asn
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(network-asn (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** network-org
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(network-org (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** network-subnet
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(network-subnet (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** org-bio
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(org-bio (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** org-country
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(org-country (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** org-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(org-name (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** org-reg
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(org-reg (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** org-website
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(org-website (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** person-bio
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(person-bio (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** person-dob
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(person-dob (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** person-fname
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(person-fname (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** person-lname
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(person-lname (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** person-misc
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(person-misc (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** person-mname
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(person-mname (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** person-region
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(person-region (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** refresh-schema-org
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(refresh-schema-org (DOCUMENT))
+#+end_src
+Undocumented in source.
+*** relation-note
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(relation-note (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** relation-object
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(relation-object (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** relation-predicate
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(relation-predicate (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** relation-source
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(relation-source (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** relation-subject
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(relation-subject (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** relation-target
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(relation-target (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** service-port
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(service-port (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** set-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(set-id (DOCUMENT))
+#+end_src
+Undocumented in source.
+*** set-meta
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(set-meta (DOCUMENT DATASET))
+#+end_src
+Undocumented in source.
+*** set-type
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(set-type (DOCUMENT))
+#+end_src
+Undocumented in source.
+*** social-media-post-content
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-content (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-group
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-group (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-links
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-links (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-media
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-media (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-replies
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-replies (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-reply-count
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-reply-count (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-reply-to
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-reply-to (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-repost-count
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-repost-count (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-tags
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-tags (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-title
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-title (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-url (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** social-media-post-user
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(social-media-post-user (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** target-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(target-actor (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** target-delay
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(target-delay (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** target-options
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(target-options (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** target-recurring-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(target-recurring-p (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** target-target
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(target-target (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** timestamp
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(timestamp (DOCUMENT))
+#+end_src
+Undocumented in source.
+*** touch
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(touch (DOCUMENT &KEY UPDATED-BY))
+#+end_src
+Undocumented in source.
+*** ulid-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(ulid-id (DOCUMENT))
+#+end_src
+Undocumented in source.
+*** update-timestamp
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(update-timestamp (DOCUMENT))
+#+end_src
+Undocumented in source.
+*** update-timetamp
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(update-timetamp (DOCUMENT))
+#+end_src
+Undocumented in source.
+*** url-content
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(url-content (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** url-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(url-path (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** url-query
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(url-query (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** url-uri
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(url-uri (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** user-bio
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(user-bio (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** user-misc
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(user-misc (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** user-name
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(user-name (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** user-platform
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(user-platform (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** user-url
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(user-url (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** version
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL.LEGACY
+:END:
+#+begin_src lisp
+(version (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
