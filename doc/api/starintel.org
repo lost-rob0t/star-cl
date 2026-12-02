@@ -1,0 +1,55 @@
+#+TITLE: API Reference — STARINTEL
+System: =STARINTEL-LEGACY=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** json-number
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: STARINTEL
+:END:
+An exact JSON fractional/exponent or signed-zero token, independent of binary float range.
+- Slots: =lexeme=
+
+* Functions
+*** json-number-lexeme
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL
+:END:
+#+begin_src lisp
+(json-number-lexeme (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** json-number-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL
+:END:
+#+begin_src lisp
+(json-number-p (SB-KERNEL::OBJECT))
+#+end_src
+Undocumented in source.
+*** parse-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL
+:END:
+#+begin_src lisp
+(parse-json (STARINTEL::INPUT))
+#+end_src
+Parse strict JSON from a string, character stream, or UTF-8 pathname.
+Ordinary integers are native arbitrary-precision integers. The -0 token and
+fractional/exponent tokens are JSON-NUMBER values: their lexemes survive
+STRINGIFY-JSON exactly. Arrays are vectors, objects are hash tables, false is
+NIL, and null is CL:NULL. Duplicate decoded object keys are rejected, including
+repeated equal values.
+*** stringify-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: STARINTEL
+:END:
+#+begin_src lisp
+(stringify-json (STARINTEL::VALUE))
+#+end_src
+Encode JSON data without rounding JSON-NUMBER values or bignum integers.
