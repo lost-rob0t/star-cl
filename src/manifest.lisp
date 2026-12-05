@@ -20,8 +20,7 @@
           (ironclad:byte-array-to-hex-string
            (ironclad:digest-sequence
             *default-hash-algo*
-            (ironclad:ascii-string-to-byte-array
-             (format nil "~a" (actor-name document)))))))
+            (document-id-bytes (format nil "~a" (actor-name document)))))))
   (doc-id document))
 
 (defmethod timestamp ((document actor-manifest))

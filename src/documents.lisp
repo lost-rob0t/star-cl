@@ -118,12 +118,21 @@
 (defmethod update-timetamp ((doc document))
   (update-timestamp doc))
 
+(defun document-id-bytes (text)
+  "UTF-8 octets of TEXT for hashing.
+
+ID inputs are arbitrary document data (captured evidence, page bodies,
+non-Latin titles), so the hash must encode UTF-8. Ironclad's
+ASCII-STRING-TO-BYTE-ARRAY rejects every character above U+007F and
+surfaces as \"<char> is not an ASCII character\"."
+  (babel:string-to-octets text :encoding :utf-8))
+
 (defmethod hash-id ((doc document) &rest data)
   (setf (doc-id doc)
         (ironclad:byte-array-to-hex-string
          (ironclad:digest-sequence
           *default-hash-algo*
-          (ironclad:ascii-string-to-byte-array (format nil "~{~a~^|~}" data)))))
+          (document-id-bytes (format nil "~{~a~^|~}" data)))))
   (refresh-schema-org doc)
   (doc-id doc))
 
@@ -132,12 +141,12 @@
 
 Items are joined with a pipe separator before hashing, matching the
 sePARATOR used by HASH-ID.  Unlike HASH-ID, this is a pure function
-that does not require a document instance."
+that does not require a document instance. DATA is hashed as UTF-8 so
+non-ASCII evidence keeps its identity."
   (ironclad:byte-array-to-hex-string
    (ironclad:digest-sequence
     *default-hash-algo*
-    (ironclad:ascii-string-to-byte-array
-     (format nil "~{~a~^|~}" data)))))
+    (document-id-bytes (format nil "~{~a~^|~}" data)))))
 
 (defmethod set-id ((doc document))
   (when (document-id-missing-p doc)

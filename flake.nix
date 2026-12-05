@@ -39,6 +39,7 @@
             self.jsown
             self.jzon
             self.cl-ppcre
+            self.babel
             self.ironclad
             self.local-time
             self.cms-ulid

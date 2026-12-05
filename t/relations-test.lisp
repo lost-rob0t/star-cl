@@ -138,3 +138,16 @@
   "digest-id differs for different inputs"
   (is (not (equal (starintel:digest-id "a" "b")
                   (starintel:digest-id "b" "a")))))
+
+(test digest-id-accepts-utf8
+  "Non-ASCII evidence keeps a stable 64-char identity instead of erroring."
+  (let ((id (starintel:digest-id "finding" "メ" "{\"body\":\"日本語\"}")))
+    (is (stringp id))
+    (is (= (length id) 64))
+    (is (equal id (starintel:digest-id "finding" "メ" "{\"body\":\"日本語\"}")))))
+
+(test hash-id-accepts-utf8
+  "hash-id hashes UTF-8 document data."
+  (let ((doc (make-instance 'document)))
+    (hash-id doc "テンプレート" "payload")
+    (is (= (length (doc-id doc)) 64))))
